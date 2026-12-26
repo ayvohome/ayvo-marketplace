@@ -48,7 +48,9 @@ function zuViel(wer, n, ms) {
   if (topf.size > 20000) for (const [k, v] of topf) if (t > v.bis) topf.delete(k);
   return ++e.n > n;
 }
-const ip = req => (process.env.VERCEL && req.headers['x-real-ip']) || req.socket?.remoteAddress || '?';
+/* Hinter einem eigenen Proxy (PROXY_AN=1) zählt der letzte Eintrag: den setzt der Proxy selbst, die davor kann jeder erfinden */
+const vomProxy = req => process.env.PROXY_AN === '1' && String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
+const ip = req => (process.env.VERCEL && req.headers['x-real-ip']) || vomProxy(req) || req.socket?.remoteAddress || '?';
 
 /* ---------- Unterschrift (Ed25519): damit kann das Ayvo-Gerät prüfen, dass ein Paket wirklich von hier kommt ---------- */
 let paar = null;

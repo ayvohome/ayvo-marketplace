@@ -23,5 +23,17 @@ Nicht erlaubt: Programme, Archive im Archiv, Verknüpfungen, versteckte Dateien,
 - `ZWEIFAKTOR_AUS=1` Notausgang, wenn das Handy mit den Codes weg ist
 - `BLOB_READ_WRITE_TOKEN` setzt Vercel
 
+## Auf dem Ayvo-Server (marketplace.ayvo-home.eu)
+Live bringen: auf `main` pushen, dann in der Server-Verwaltung beim System `marketplace.ayvo-home.eu` unter GitHub auf **Jetzt aktualisieren**. Gestartet wird mit `npm start`, der Port kommt aus `PORT`.
+
+Vorher dort eintragen:
+- `APP_SECRET` und `ADMIN_PASSWORD_HASH` (siehe oben), bei Bedarf `AYVO_PANEL_KEY`
+- `DOMAIN=marketplace.ayvo-home.eu` für die Download-Adressen in der API
+- `HTTPS_AN=1`, damit das Login-Cookie nur über HTTPS geschickt wird
+- `PROXY_AN=1`, wenn genau ein Proxy davor steht und `X-Forwarded-For` setzt. Ohne das zählen alle Besucher als einer und sperren sich gegenseitig aus. Ohne Proxy weglassen.
+- `DATA_DIR` auf einen Ordner, der Updates übersteht. Sonst sind Add-ons und Einstellungen nach jedem Update weg.
+
+Der Server startet mit eigenen, leeren Daten. Was auf Vercel hochgeladen wurde, kommt nicht von allein mit. Geheimnisse nie ins Repository, es ist öffentlich.
+
 ## Starten und prüfen
 `npm install`, `npm start` (http://localhost:8099), `npm run check`, `npm test`

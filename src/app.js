@@ -160,7 +160,7 @@ async function handle(req, res) {
     const d = await S.hole(), api = p.startsWith('/api/');
     const b = /^\/bild\/([\w-]{22})$/.exec(p); if (b) return await bildAntwort(res, d, b[1], false);
     if (d.einstellungen.wartung) return api ? json(res, 503, { ok: false, error: 'Der Marketplace wird gerade gewartet.' }) : sende(res, 503, H.meldung('Gleich wieder da', 'Der Marketplace wird gerade gewartet.', false));
-    const live = d.addons.filter(a => a.status === 'live'), basis = 'https://' + (process.env.VERCEL_PROJECT_PRODUCTION_URL || 'localhost');
+    const live = d.addons.filter(a => a.status === 'live'), basis = 'https://' + (process.env.DOMAIN || process.env.VERCEL_PROJECT_PRODUCTION_URL || 'localhost');
     if (p === '/') return sende(res, 200, H.start(d), KURZ);
     if (p === '/api/v1/addons') return json(res, 200, { ok: true, kategorien: X.KATEGORIEN, rechte: X.RECHTE, addons: live.map(a => X.nachAussen(a, basis)) }, KURZ);
     const m = /^\/(addon|api\/v1\/addons)\/([a-z0-9-]{1,50})(\/download)?$/.exec(p), a = m && live.find(x => x.slug === m[2]);
