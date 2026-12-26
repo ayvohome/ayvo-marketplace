@@ -1,0 +1,10 @@
+{
+  "name": "ayvo-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ayvo Marketplace: Store für Add-ons mit Admin-Panel",
+  "main": "server.js",
+  "engines": { "node": ">=22.2" },
+  "scripts": { "start": "node server.js", "check": "node scripts/check.js", "test": "node --test" },
+  "dependencies": { "@vercel/blob": "3.0.1" }
+}

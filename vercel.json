@@ -1,0 +1,8 @@
+{
+  "outputDirectory": "public", "installCommand": "npm install --ignore-scripts", "buildCommand": "node --check src/app.js", "regions": ["fra1"],
+  "functions": { "api/index.js": { "maxDuration": 30 } },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
+  "headers": [{ "source": "/(geist.svg|store.css|admin.css|store.js|admin.js)", "headers": [
+    { "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" }, { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+    { "key": "Content-Security-Policy", "value": "default-src 'none'; style-src 'unsafe-inline'; sandbox" }, { "key": "Cache-Control", "value": "public, max-age=3600" }] }]
+}
