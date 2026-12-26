@@ -8,7 +8,7 @@
    ===================================================================== */
 const S = require('./speicher'), A = require('./auth'), X = require('./addons'), Z = require('./zip'), H = require('./seiten');
 const { createZentrale } = require('./zentrale'), { P: ICONS } = require('./icons'), VERSION = require('../package.json').version;
-const { Halt } = X, ZENTRALE = createZentrale({ ziel: 'marketplace', schluessel: process.env.AYVO_PANEL_KEY });
+const { Halt } = X, PANEL = [process.env.AYVO_PANEL_KEY, require('../panel-schluessel.json').oeffentlich].filter(Boolean).join(','), ZENTRALE = createZentrale({ ziel: 'marketplace', schluessel: PANEL });
 const MAX_VERSIONEN = 5, MAX_ADDONS = 300, MAX_SPEICHER = 600e6;
 
 const KOPF = {

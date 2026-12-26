@@ -19,7 +19,7 @@ Nicht erlaubt: Programme, Archive im Archiv, Verknüpfungen, versteckte Dateien,
 ## Variablen
 - `APP_SECRET` nie ändern, sonst sind Daten und Unterschriften ungültig
 - `ADMIN_PASSWORD_HASH` von `node scripts/passwort.js "Passwort"`
-- `AYVO_PANEL_KEY` öffentlicher Schlüssel des zentralen Panels (leer = Brücke aus)
+- `AYVO_PANEL_KEY` öffentliche Schlüssel weiterer Panels, mehrere mit Komma. Gilt zusätzlich zu `panel-schluessel.json`, dort steht das zentrale Ayvo-Panel. Jedes eingetragene Panel darf alles verwalten. Einen Zugang sperren: Schlüssel entfernen und neu starten.
 - `ZWEIFAKTOR_AUS=1` Notausgang, wenn das Handy mit den Codes weg ist
 - `BLOB_READ_WRITE_TOKEN` setzt Vercel
 
@@ -27,7 +27,7 @@ Nicht erlaubt: Programme, Archive im Archiv, Verknüpfungen, versteckte Dateien,
 Live bringen: auf `main` pushen, dann in der Server-Verwaltung beim System `marketplace.ayvo-home.eu` unter GitHub auf **Jetzt aktualisieren**. Gestartet wird mit `npm start`, der Port kommt aus `PORT`.
 
 Vorher dort eintragen:
-- `APP_SECRET` und `ADMIN_PASSWORD_HASH` (siehe oben), bei Bedarf `AYVO_PANEL_KEY`
+- `APP_SECRET` und `ADMIN_PASSWORD_HASH` (siehe oben), für ein weiteres Panel dessen Schlüssel als `AYVO_PANEL_KEY`
 - `DOMAIN=marketplace.ayvo-home.eu` für die Download-Adressen in der API
 - `HTTPS_AN=1`, damit das Login-Cookie nur über HTTPS geschickt wird
 - `PROXY_AN=1`, wenn genau ein Proxy davor steht und `X-Forwarded-For` setzt. Ohne das zählen alle Besucher als einer und sperren sich gegenseitig aus. Ohne Proxy weglassen.

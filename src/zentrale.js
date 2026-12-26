@@ -26,9 +26,9 @@ const NONCE = /^[A-Za-z0-9_-]{16,64}$/;
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
 
 function createZentrale({ ziel, schluessel = '', now = () => Date.now() }) {
-  let key = null;
-  // Öffentlicher Schlüssel: base64url, 32 Byte
-  if (/^[A-Za-z0-9_-]{43}$/.test(String(schluessel).trim())) key = crypto.createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x: String(schluessel).trim() }, format: 'jwk' });
+  // Öffentliche Schlüssel (base64url, 32 Byte). Mehrere Panels: Schlüssel mit Komma trennen.
+  const keys = String(schluessel).split(',').map(k => k.trim()).filter(k => /^[A-Za-z0-9_-]{43}$/.test(k)).slice(0, 5)
+    .map(x => crypto.createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x }, format: 'jwk' }));
   const benutzt = new Map();
   function einmal(nonce, bis) {
     const t = now();
@@ -37,15 +37,15 @@ function createZentrale({ ziel, schluessel = '', now = () => Date.now() }) {
     benutzt.set(nonce, bis);
     return true;
   }
-  const echt = (text, sig) => { try { const s = Buffer.from(String(sig || ''), 'base64url'); return s.length === 64 && crypto.verify(null, Buffer.from(text), key, s); } catch { return false; } };
+  const echt = (text, sig) => { try { const s = Buffer.from(String(sig || ''), 'base64url'); return s.length === 64 && keys.some(k => crypto.verify(null, Buffer.from(text), k, s)); } catch { return false; } };
 
   return {
-    an: () => !!key,
+    an: () => keys.length > 0,
     /* Kommt die Anfrage überhaupt vom Panel? (nur Kopfzeile, noch nicht geprüft) */
     gemeint: req => !!req.headers['x-ayvo-signatur'],
     /* Prüft alles. body = Buffer mit den rohen Bytes. Ergebnis: { nutzer } oder null */
     pruefe(req, body) {
-      if (!key) return null;
+      if (!keys.length) return null;
       const h = req.headers, zeit = String(h['x-ayvo-zeit'] || ''), nonce = String(h['x-ayvo-nonce'] || ''), nutzer = String(h['x-ayvo-nutzer'] || '');
       if (!/^\d{13}$/.test(zeit) || Math.abs(now() - Number(zeit)) > FENSTER_MS || !NONCE.test(nonce) || !NUTZER.test(nutzer)) return null;
       const text = ['ayvo-panel-v1', ziel, req.method, req.url, zeit, nonce, nutzer, sha256(body || Buffer.alloc(0))].join('\n');
@@ -53,7 +53,7 @@ function createZentrale({ ziel, schluessel = '', now = () => Date.now() }) {
       return einmal(nonce, Number(zeit) + FENSTER_MS) ? { nutzer } : null;
     },
     pruefeTicket(ticket) {
-      if (!key) return null;
+      if (!keys.length) return null;
       const [teil, sig, rest] = String(ticket || '').slice(0, 2000).split('.');
       if (!teil || !sig || rest !== undefined || !echt('ayvo-ticket-v1\n' + teil, sig)) return null;
       let d; try { d = JSON.parse(Buffer.from(teil, 'base64url').toString('utf8')); } catch { return null; }
