@@ -1,0 +1,12 @@
+/* Atempause: führt mit einem Kreis durch ruhige Atemübungen. */
+const UEBUNG = { ruhe: ['Ruhig werden', [['Einatmen', 4], ['Ausatmen', 6]], 'Länger aus als ein. Gut für zwischendurch.'], kasten: ['Klarer Kopf', [['Einatmen', 4], ['Halten', 4], ['Ausatmen', 4], ['Halten', 4]], 'Vier gleiche Teile. Gut vor Prüfungen.'], schlaf: ['Einschlafen', [['Einatmen', 4], ['Halten', 7], ['Ausatmen', 8]], 'Nur ein paar Runden, am besten im Liegen.'] }; let laeuft = null, uhrwerk = 0, fertig = false;
+const ende = () => { laeuft = null; clearInterval(uhrwerk); };
+function schritt() {
+  const [, l] = UEBUNG[z.art], runde = l.reduce((a, x) => a + x[1], 0), t = (Date.now() - laeuft.ab) / 1000; if (t >= z.min * 60 && t % runde < .3 || t > z.min * 60 + runde) { ende(); fertig = true; z.male++; merk(); return zeig(); } let r = t % runde, i = 0; while (r >= l[i][1]) r -= l[i++][1];
+  const k = $('.kreis'); if (laeuft.i !== i) { laeuft.i = i; $('.was').textContent = l[i][0]; k.style.setProperty('--d', l[i][1] + 's'); if (l[i][0] !== 'Halten') k.classList.toggle('gross2', l[i][0] === 'Einatmen'); } $('.sek').textContent = Math.ceil(l[i][1] - r); const rest = Math.max(0, z.min * 60 - t); $('.rest').textContent = rest ? `Noch ${uhr(Math.ceil(rest))}` : 'Letzte Runde';
+}
+function zeig() {
+  if (laeuft) { male('<div class="mitte"><div class="kreis"><p class="was" aria-live="polite">Gleich geht es los</p><p class="sek"></p></div><p class="ruhig rest"></p><button class="pill" data-tu="halt">Beenden</button></div>'); return; }
+  male(`<div class="mitte"><p class="gross">${fertig ? 'Geschafft. Wie fühlst du dich?' : 'Kurz durchatmen?'}</p><div class="arten">${Object.entries(UEBUNG).map(([k, [n, l, t]]) => `<button data-tu="art" data-w="${k}" class="${z.art === k ? 'an' : ''}" aria-pressed="${z.art === k}"><b>${n}</b><span>${l.map(x => x[1]).join(' – ')}</span><small>${t}</small></button>`).join('')}</div>${wahl('min', [['1', '1 Minute'], ['3', '3 Minuten'], ['5', '5 Minuten']], String(z.min), 'Dauer')}<button class="pill blau" data-tu="los">Los geht es</button><p class="ruhig klein">${z.male ? `Schon ${z.male} Mal gemacht. ` : ''}Wird dir schwindelig, hör auf und atme normal weiter.</p>${fehl()}</div>`);
+}
+app({ stand: { art: 'ruhe', min: 1, male: 0 }, zeig, tu: { art(d) { z.art = d.w; }, min(d) { z.min = +d.w; }, los() { fertig = false; laeuft = { ab: Date.now() + 1500, i: -1 }; clearInterval(uhrwerk); uhrwerk = setInterval(() => { if (laeuft && Date.now() >= laeuft.ab) schritt(); }, 100); return false; }, halt() { ende(); return false; } } });

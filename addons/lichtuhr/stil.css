@@ -1,0 +1,1 @@
+.zwei{grid-template-columns:minmax(0,1fr) 380px}@media (max-width:760px){.zwei{grid-template-columns:minmax(0,1fr)}}

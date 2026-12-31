@@ -1,0 +1,19 @@
+/* Rausgeh-Check: vor dem Losgehen ein Blick auf Fenster, Licht und die eigene Liste. */
+const OFFEN = ['window', 'door', 'garage_door', 'opening']; const DAUER = /k(ü|ue)hl|gefrier|router|modem|fritz/i; let d = null, dran = false;
+async function hol() { d = (await ayvo.geraete()).geraete; }
+const neuerTag = () => { if (z.tag !== heute()) { z.tag = heute(); z.ab = []; } };
+const haken = an => `<svg class="hk${an ? ' an' : ''}" viewBox="0 0 32 32" width="32" height="32"><circle cx="16" cy="16" r="14"/><path d="m10 16.500 4.300 4.300L22.500 12"/></svg>`;
+function zeig() {
+  if (!d) return male(fehl() || leer('Einen Moment')); neuerTag(); const auf = d.filter(g => g.art === 'sensor' && OFFEN.includes(g.sorte) && g.wert === true), licht = d.filter(g => g.art === 'licht' && g.an && !g.weg), dosen = d.filter(g => ['dose', 'medien'].includes(g.art) && g.an && !g.weg && !z.bleibt.includes(g.id) && !DAUER.test(g.name)), fenster = d.some(g => g.art === 'sensor' && OFFEN.includes(g.sorte)), rest = z.punkte.filter(p => !z.ab.includes(p)), alles = !auf.length && !licht.length && !dosen.length && !rest.length, n = auf.length + licht.length + dosen.length + rest.length;
+  male(`<div class="kopf"><div><p class="riesig ${alles ? 'gut' : ''}">${alles ? 'Du kannst los.' : n === 1 ? 'Noch eine Sache' : `Noch ${n} Sachen`}</p></div>${alles ? '' : '<button class="pill" data-tu="neu">Neu prüfen</button>'}</div>${fehl()}<div class="zwei"><section class="liste">
+<div>${haken(!auf.length)}<div class="t"><b>${auf.length ? 'Noch offen' : fenster ? 'Fenster und Türen sind zu' : 'Fenster selbst prüfen'}</b><small>${auf.length ? auf.map(g => s(g.name)).join(', ') : fenster ? 'Laut deinen Sensoren' : 'Es ist kein Fenstersensor verbunden.'}</small></div></div>
+<div>${haken(!licht.length)}<div class="t"><b>${licht.length ? 'Licht ist noch an' : 'Alle Lichter sind aus'}</b><small>${licht.map(g => s(g.name)).join(', ')}</small></div>${licht.length ? `<button class="pill blau" data-tu="licht" ${dran ? 'disabled' : ''}>Ausmachen</button>` : ''}</div>
+${dosen.map(g => `<div>${haken(false)}<div class="t"><b>${s(g.name)} ist an</b><small>${g.watt >= 1 ? zahl(g.watt) + ' Watt' : s(g.raum || '')}</small></div><button class="pill" data-tu="bleibt" data-w="${s(g.id)}">Bleibt an</button><button class="pill blau" data-tu="aus" data-w="${s(g.id)}">Aus</button></div>`).join('')}</section>
+<aside><div class="z"><h2>Deine Liste</h2><button class="pill" data-tu="dazu">Dazu</button></div><div class="liste">${z.punkte.map((p, i) => `<div><button class="pt" data-tu="ab" data-w="${i}" aria-pressed="${z.ab.includes(p)}">${haken(z.ab.includes(p))}<span>${s(p)}</span></button>${weg('weg', i, p)}</div>`).join('')}</div>${z.bleibt.length ? '<button class="pill" data-tu="alle">Dauerläufer wieder zeigen</button>' : ''}</aside></div>`);
+}
+app({ stand: { punkte: ['Schlüssel', 'Handy', 'Herd aus'], ab: [], tag: '', bleibt: [] }, zeig, los: hol, tu: {
+  async neu() { await hol(); return false; }, async licht() { dran = true; zeig(); try { await ayvo.allesAus('', true); await hol(); } finally { dran = false; } return false; }, async aus(x) { await ayvo.schalte(x.w, { an: false }); await hol(); return false; }, bleibt(x) { z.bleibt.push(x.w); }, alle() { z.bleibt = []; },
+  ab(x) { const p = z.punkte[x.w]; z.ab = z.ab.includes(p) ? z.ab.filter(y => y !== p) : [...z.ab, p]; }, weg(x) { const [p] = z.punkte.splice(+x.w, 1); z.ab = z.ab.filter(y => y !== p); },
+  async dazu() { if (z.punkte.length >= 12) throw new Error('Zwölf Punkte reichen. Lösch erst einen.'); const t = await ayvo.frag({ titel: 'Neuer Punkt', was: 'Woran willst du denken?' }); if (!t) return false; if (!z.punkte.includes(t)) z.punkte.push(t); }
+} });
+let warte; ayvo.bei('geraete', () => { if (dran) return; clearTimeout(warte); warte = setTimeout(async () => { try { await hol(); zeig(); } catch { } }, 300); });

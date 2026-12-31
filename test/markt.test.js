@@ -24,8 +24,8 @@ test('ZIP: böse Pakete werden abgelehnt', () => {
   for (let i = 0; i < 3000; i++) { const b = Buffer.from(GUT); b[crypto.randomInt(b.length)] = crypto.randomInt(256); try { pruefeZip(b); } catch (e) { assert.equal(e.constructor.name, 'PaketFehler', e.stack); } }
 });
 test('Öffentlich: Seiten, Kopfzeilen, 404', async () => {
-  const r = await hol('/'), t = await r.text(); assert.equal(r.status, 200); assert.match(t, /Lichtwecker/); assert.match(r.headers.get('content-security-policy'), /default-src 'none'/); for (const k of ['strict-transport-security', 'permissions-policy', 'cross-origin-opener-policy', 'cross-origin-embedder-policy', 'cross-origin-resource-policy']) assert.ok(r.headers.get(k), k);
-  assert.equal((await hol('/addon/lichtwecker')).status, 200); assert.equal((await hol('/addon/gibtsnicht')).status, 404); assert.equal((await hol('/api/v1/addons/lichtwecker/download')).status, 404); assert.equal((await hol('/', { method: 'POST' })).status, 405); assert.equal((await hol('/%E0%A4%A')).status, 404);
+  const r = await hol('/'), t = await r.text(); assert.equal(r.status, 200); assert.match(t, /Farbstudio/); assert.doesNotMatch(t, /Lichtwecker/); assert.match(r.headers.get('content-security-policy'), /default-src 'none'/); for (const k of ['strict-transport-security', 'permissions-policy', 'cross-origin-opener-policy', 'cross-origin-embedder-policy', 'cross-origin-resource-policy']) assert.ok(r.headers.get(k), k);
+  assert.equal((await hol('/addon/farbstudio')).status, 200); assert.equal((await hol('/addon/gibtsnicht')).status, 404); assert.equal((await hol('/api/v1/addons/gibtsnicht/download')).status, 404); assert.equal((await hol('/', { method: 'POST' })).status, 405); assert.equal((await hol('/%E0%A4%A')).status, 404);
 });
 test('Ohne Anmeldung geht nichts', async () => {
   for (const [m, p] of [['GET', 'daten'], ['GET', 'addons'], ['POST', 'addons'], ['PATCH', 'addons/beispiel1'], ['PUT', 'einstellungen'], ['POST', 'zweifaktor/neu'], ['POST', 'alle-abmelden']]) assert.equal((await admin(m, p)).s, 401, p);
@@ -70,5 +70,5 @@ test('Gefälschtes Cookie und Passwort-Raten', async () => {
   cookie = `ayvo_markt=${Date.now()}.${Date.now() + 1e9}.abc.${crypto.randomBytes(32).toString('base64url')}`; assert.equal((await admin('GET', 'daten')).s, 401); let s; for (let i = 0; i < 9; i++) s = (await admin('POST', 'login', { passwort: 'x' })).s; assert.equal(s, 429);
 });
 test('Daten liegen verschlüsselt, Namen sauber', () => {
-  assert.ok(!fs.readFileSync(path.join(process.env.DATA_DIR, 'daten.enc')).includes('Lichtwecker')); assert.equal(X.zeile('a\n\u202eb', 9), 'a b'); assert.ok(X.hoeher('1.10', '1.9')); assert.ok(!X.hoeher('1.0.0', '1.0'));
+  assert.ok(!fs.readFileSync(path.join(process.env.DATA_DIR, 'daten.enc')).includes('Farbstudio')); assert.equal(X.zeile('a\n\u202eb', 9), 'a b'); assert.ok(X.hoeher('1.10', '1.9')); assert.ok(!X.hoeher('1.0.0', '1.0'));
 });

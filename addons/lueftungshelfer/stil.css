@@ -1,0 +1,1 @@
+.werte{text-align:right}.werte b{font-size:24px;font-weight:400}.liste small.gut,.liste small.warn{font-weight:600}.liste small.gut{color:#1d9a63}.liste small.warn{color:#b96a00}[data-thema=dunkel] .liste small.gut{color:var(--gut)}[data-thema=dunkel] .liste small.warn{color:var(--licht)}.selbst{max-width:460px;margin-top:14px}

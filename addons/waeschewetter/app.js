@@ -1,0 +1,15 @@
+/* Wäschewetter: sucht die besten Stunden, um Wäsche draußen zu trocknen. Es zählen Regen, Wind und wie viel Wasser die Luft noch aufnehmen kann. */
+let stunden = [], am = 0;
+const satt = t => .6112 * Math.exp(17.62 * t / (243.12 + t));
+const guete = w => { if ((w.precipitation || 0) > .05 || (w.precipitation_probability || 0) > 45) return 0; if (w.temperature == null || w.relative_humidity == null) return 0; const v = satt(w.temperature) * (1 - w.relative_humidity / 100) * (1 + (w.wind_speed || 0) / 20); return v >= 1 ? 3 : v >= .45 ? 2 : v >= .2 ? 1 : 0; };
+async function hol() {
+  if (!z.ort) return; const ende = new Date(Date.now() + 2 * 864e5), d = await holeJson(`https://api.brightsky.dev/weather?lat=${z.ort.lat}&lon=${z.ort.lon}&date=${heute()}&last_date=${heute(ende)}`);
+  stunden = (d.weather || []).map(w => ({ t: new Date(w.timestamp), g: guete(w), w })).filter(x => x.t > Date.now() - 36e5 && x.t.getHours() >= 8 && x.t.getHours() < 20 && x.t < ende); am = Date.now(); if (!stunden.length) throw new Error('Für deinen Ort gibt es gerade keine Vorhersage.');
+}
+const tage = () => { const m = new Map(); for (const x of stunden) { const k = heute(x.t); m.set(k, [...m.get(k) || [], x]); } return [...m].slice(0, 2); };
+const besteZeit = l => { let b = null; for (let i = 0; i + 2 < l.length; i++) { const g = l.slice(i, i + 3), n = g.every(x => x.g > 0) ? g.reduce((a, x) => a + x.g, 0) : 0; if (n && (!b || n > b.n)) b = { n, von: g[0].t }; } return b; }, NAME = ['Nicht draußen', 'Dauert lange', 'Geht gut', 'Trocknet schnell'];
+function zeig() {
+  if (!z.ort) return male(leer('Wo hängt deine Wäsche?', 'Mit deinem Ort findet das Add-on die besten Stunden zum Trocknen.', '<button class="pill blau" data-tu="ort">Ort eingeben</button>') + fehl()); if (!stunden.length) return male(fehl() + '<button class="pill" data-tu="neu">Noch mal versuchen</button>');
+  male(`<div class="kopf"><p>Raus damit oder lieber drinnen?</p>${ortKnopf()}</div>${fehl()}${tage().map(([k, l]) => { const b = besteZeit(l), t = k === heute() ? 'Heute' : datum(k, { weekday: 'long' }); return `<section class="tag"><div class="z"><h2>${t}</h2><p class="${b ? 'gut' : 'ruhig'}">${b ? `Am besten ab ${b.von.getHours()} Uhr` : l.length < 3 ? 'Für heute ist es zu spät' : 'Lieber drinnen trocknen'}</p></div><div class="st">${l.map(x => `<span class="g${x.g}" role="img" aria-label="${x.t.getHours()} Uhr: ${NAME[x.g]}"><i></i><small>${x.t.getHours()}</small><small>${zahl(x.w.temperature)}°</small></span>`).join('')}</div></section>`; }).join('')}<div class="legende">${NAME.map((n, i) => `<span class="g${i}"><i></i>${n}</span>`).join('')}</div><p class="quelle">Vorhersage: Deutscher Wetterdienst über Bright Sky, Stand ${uhrVon(am)} Uhr</p>`);
+}
+app({ stand: { ort: null }, zeig, los: hol, tu: { async ort() { if (await frageOrt() === false) return false; stunden = []; await hol(); }, async neu() { await hol(); return false; } } }); regelmaessig(async () => { try { await hol(); fehler = ''; } catch (e) { fehler = e.message; } zeig(); }, 30);

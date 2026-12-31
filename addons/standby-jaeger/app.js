@@ -1,0 +1,11 @@
+/* Standby-Jäger: zeigt Geräte, die wenig, aber dauernd Strom ziehen, und was das im Jahr kostet. */
+let l = [], misst = 0; const GRENZE = 25, imJahr = w => w * 8.76 * z.preis / 100;
+async function hol() { const g = (await ayvo.geraete()).geraete.filter(x => ['dose', 'medien'].includes(x.art) && !x.weg && x.watt != null); misst = g.length; l = g.filter(x => x.an && x.watt >= .3 && x.watt <= GRENZE).sort((a, b) => b.watt - a.watt); }
+function zeig() {
+  if (!misst) return male(fehl() || leer('Keine messenden Steckdosen', 'Der Standby-Jäger braucht Steckdosen, die ihren Verbrauch melden, zum Beispiel von Shelly. Verbinde sie in der App Zuhause.'));
+  const jagd = l.filter(x => !z.ok.includes(x.id)), okay = l.filter(x => z.ok.includes(x.id)), w = jagd.reduce((a, x) => a + x.watt, 0);
+  const zeile = (x, ok) => `<div><div class="t"><b>${s(x.name)}</b><small>${s(x.raum || 'Ohne Raum')}, ${zahl(x.watt, 1)} Watt</small></div><span class="geld">${euro(imJahr(x.watt))}<small>im Jahr</small></span><button class="pill" data-tu="ok" data-w="${s(x.id)}">${ok ? 'Doch prüfen' : 'Muss an'}</button>${ok ? '' : `<button class="pill blau" data-tu="aus" data-w="${s(x.id)}">Ausschalten</button>`}</div>`;
+  male(`<div class="kopf"><div><p class="riesig">${euro(imJahr(w))}</p><p class="ruhig">${jagd.length ? `im Jahr für ${jagd.length === 1 ? 'ein Gerät' : jagd.length + ' Geräte'} im Leerlauf, wenn sie immer an sind` : 'Gerade zieht nichts unnötig Strom. Stark!'}</p></div><div class="preis"><span class="ruhig">Strompreis</span>${plusminus('preis', z.preis + ' ct', 'Preis')}</div></div>${fehl()}<div class="liste">${jagd.map(x => zeile(x)).join('')}</div>${okay.length ? `<h2>Muss an bleiben</h2><div class="liste">${okay.map(x => zeile(x, true)).join('')}</div>` : ''}<p class="quelle">Gezählt wird alles bis ${GRENZE} Watt. Kühlschrank, Router und medizinische Geräte bitte an lassen.</p>`);
+}
+app({ stand: { ok: [], preis: 35 }, zeig, los: hol, tu: { preis(d) { z.preis = klemm(z.preis + +d.w, 5, 90); }, ok(d) { z.ok = z.ok.includes(d.w) ? z.ok.filter(x => x !== d.w) : [...z.ok, d.w]; }, async aus(d) { await ayvo.schalte(d.w, { an: false }); await hol(); } } });
+let warte; ayvo.bei('geraete', () => { clearTimeout(warte); warte = setTimeout(async () => { try { await hol(); zeig(); } catch { } }, 500); });

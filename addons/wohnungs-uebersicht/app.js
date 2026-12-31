@@ -1,0 +1,17 @@
+/* Wohnungs-Übersicht: ein Blick, was in welchem Raum an oder offen ist, und das Licht aus mit einem Tipp. Steckdosen bleiben an, daran hängt oft der Kühlschrank. */
+const $ = q => document.querySelector(q), s = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), zahl = (n, st = 0) => (+n).toLocaleString('de-DE', { maximumFractionDigits: st }), AUS = ['licht', 'dose', 'medien', 'ventilator'], OFFEN = ['window', 'door', 'garage_door', 'opening'];
+let d = null, fehler = '', beschaeftigt = '';
+const an = g => AUS.includes(g.art) && g.an && !g.weg, offen = g => g.art === 'sensor' && OFFEN.includes(g.sorte) && g.wert === true, liste = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' und ' + l.at(-1) : l[0];
+function raum(name, l) {
+  const warm = l.find(g => g.ist != null) || l.find(g => g.sorte === 'temperature' && !isNaN(parseFloat(g.wert))), da = l.filter(an), licht = da.some(g => g.art === 'licht'), auf = l.filter(offen), watt = l.reduce((a, g) => a + (g.weg ? 0 : +g.watt || 0), 0), weg = l.filter(g => g.weg);
+  const was = [da.length && `${liste(da.map(g => s(g.name)))} an`, auf.length && `<em>${liste(auf.map(g => s(g.name)))} offen</em>`, weg.length && `${liste(weg.map(g => s(g.name)))} nicht erreichbar`].filter(Boolean).join(', ') || 'Alles aus';
+  return `<article class="${da.length ? 'hell' : ''}"><div><h2>${s(name)}</h2><p>${was}</p></div><span class="wert">${warm ? zahl(parseFloat(warm.ist ?? warm.wert), 1) + '°' : ''}${watt >= 1 ? `<small>${zahl(watt)} W</small>` : ''}</span>${licht ? `<button class="pill" data-raum="${s(name)}" ${beschaeftigt === name ? 'disabled' : ''}>Licht aus</button>` : '<span class="platz"></span>'}</article>`;
+}
+function zeig() {
+  if (fehler) return $('#app').innerHTML = `<p class="leer">${s(fehler)}</p>`; if (!d.geraete.length) return $('#app').innerHTML = '<p class="leer">Noch keine Geräte.<small>Verbinde sie in der App Zuhause, dann siehst du sie hier.</small></p>';
+  const da = d.geraete.filter(an), auf = d.geraete.filter(offen), watt = d.geraete.reduce((a, g) => a + (g.weg ? 0 : +g.watt || 0), 0), namen = [...d.raeume, ...new Set(d.geraete.map(g => g.raum).filter(r => r && !d.raeume.includes(r)))], r = namen.map(n => [n, d.geraete.filter(g => g.raum === n)]).filter(x => x[1].length), ohne = d.geraete.filter(g => !g.raum); if (ohne.length) r.push(['Ohne Raum', ohne]);
+  $('#app').innerHTML = `<header><p>${da.length ? `${da.length === 1 ? 'Ein Gerät ist' : da.length + ' Geräte sind'} an` : 'Alles ist aus'}${auf.length ? `, <em>${auf.length === 1 ? 'eins steht offen' : auf.length + ' stehen offen'}</em>` : ''}${watt >= 1 ? `. Gerade ${zahl(watt)} Watt` : ''}.</p>${da.some(g => g.art === 'licht') ? '<button class="pill blau" data-raum="">Alle Lichter aus</button>' : ''}</header><div class="raeume">${r.map(x => raum(...x)).join('')}</div>`;
+}
+async function hol() { try { d = await ayvo.geraete(); fehler = ''; } catch (e) { fehler = e.message; } zeig(); }
+document.addEventListener('click', async e => { const k = e.target.closest('[data-raum]'); if (!k || beschaeftigt) return; const r = beschaeftigt = k.dataset.raum || '*'; zeig(); try { if (r === 'Ohne Raum') await Promise.all(d.geraete.filter(g => !g.raum && g.art === 'licht' && an(g)).map(g => ayvo.schalte(g.id, { an: false }))); else await ayvo.allesAus(r === '*' ? '' : r, true); } catch (x) { fehler = x.message; } beschaeftigt = ''; await hol(); });
+let warte; ayvo.bei('geraete', () => { clearTimeout(warte); warte = setTimeout(hol, 250); }); ayvo.start().then(hol);
