@@ -30,7 +30,7 @@ async function schreibRoh(name, b, wahl = {}) {
   const f = path.join(DIR, name); fs.mkdirSync(path.dirname(f), { recursive: true, mode: 0o700 }); fs.writeFileSync(f + '.neu', b, { mode: 0o600 }); fs.renameSync(f + '.neu', f);
 }
 
-const start = () => ({ addons: require('./addons').beispiele(), einstellungen: {}, zweifaktor: null, sitzungAb: 0, log: [] });
+const start = () => ({ addons: [], einstellungen: {}, zweifaktor: null, sitzungAb: 0, log: [] });
 let cache = null, zeit = 0;
 async function lies() { const { b, etag } = await liesRoh(DB); cache = { ...start(), ...(b ? auf(b) : {}) }; zeit = Date.now(); return { d: cache, etag }; }
 const hole = frisch => !frisch && cache && Date.now() - zeit < 30e3 ? Promise.resolve(cache) : lies().then(x => x.d);
@@ -53,8 +53,10 @@ function aendere(fn) {
 const DATEI = /^(paket|bild)\/[A-Za-z0-9_-]{22}$/;
 const pruefe = n => { if (!DATEI.test(n)) throw new Error('Dateiname'); return n; };
 async function legeAb(art, b) { const n = pruefe(art + '/' + crypto.randomBytes(16).toString('base64url')); await schreibRoh(n, b); return n; }
-const holeDatei = async n => (await liesRoh(pruefe(n))).b;
+/* Mitgelieferte Dateien liegen fest im Ordner pakete/ und werden nie gelöscht */
+const fest = () => require('./startpaket');
+const holeDatei = async n => fest().gehoert(pruefe(n)) ? fest().lies(n) : (await liesRoh(n)).b;
 async function loesche(namen) {
-  for (const n of namen.filter(Boolean)) try { pruefe(n); imBlob() ? await blob().del(WURZEL + n) : fs.rmSync(path.join(DIR, n), { force: true }); } catch (e) { console.error('[loeschen]', e.message); }
+  for (const n of namen.filter(n => n && !fest().gehoert(n))) try { pruefe(n); imBlob() ? await blob().del(WURZEL + n) : fs.rmSync(path.join(DIR, n), { force: true }); } catch (e) { console.error('[loeschen]', e.message); }
 }
 module.exports = { hole, aendere, key, legeAb, holeDatei, loesche };

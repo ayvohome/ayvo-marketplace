@@ -6,7 +6,7 @@
    Zentrale:    /api/panel/...              (vom zentralen Panel unterschrieben)
    Admin und Zentrale benutzen dieselbe Verwaltung, darum ist alles immer gleich.
    ===================================================================== */
-const S = require('./speicher'), A = require('./auth'), X = require('./addons'), Z = require('./zip'), H = require('./seiten');
+const S = require('./speicher'), A = require('./auth'), X = require('./addons'), Z = require('./zip'), H = require('./seiten'), P = require('./startpaket');
 const { createZentrale } = require('./zentrale'), { P: ICONS } = require('./icons'), VERSION = require('../package.json').version;
 const { Halt } = X, PANEL = [process.env.AYVO_PANEL_KEY, require('../panel-schluessel.json').oeffentlich].filter(Boolean).join(','), ZENTRALE = createZentrale({ ziel: 'marketplace', schluessel: PANEL });
 const MAX_VERSIONEN = 5, MAX_ADDONS = 300, MAX_SPEICHER = 600e6;
@@ -38,6 +38,14 @@ async function zaehle(a, ip) {
   if (Date.now() - letzteSpuelung > 3600e3) { letzteSpuelung = Date.now(); await aendere(() => { }).catch(e => console.error('[zaehlen]', e.message)); }
 }
 async function aendere(fn) { const vorher = new Map(zaehler), r = await S.aendere(async d => { const e = await fn(d); einrechnen(d, vorher); return e; }); for (const [k, n] of vorher) { const rest = zaehler.get(k) - n; rest > 0 ? zaehler.set(k, rest) : zaehler.delete(k); } return r; }
+
+/* Mitgelieferte Add-ons eintragen: einmal je Start prüfen, nur bei neuem Stand schreiben. Klappt es nicht, läuft der Store trotzdem. */
+let fertigAb = 0, laeuft = null;
+function mitgeliefert() {
+  if (Date.now() < fertigAb) return; return laeuft ||= (async () => {
+    try { if (P.offen(await S.hole(true))) await aendere(P.trageEin); fertigAb = Infinity; } catch (e) { fertigAb = Date.now() + 60e3; console.error('[startpaket]', e.message); } finally { laeuft = null; }
+  })();
+}
 
 function paketAntwort(res, a, v, b) {
   if (!b || A.sha(b) !== v.sha256) throw new Halt(502, 'Das Paket ist beschädigt und wird nicht ausgeliefert.');
@@ -142,6 +150,7 @@ async function handle(req, res) {
   let p = '/';
   try {
     const url = new URL(req.url, 'http://x'), GET = req.method === 'GET'; p = url.pathname;
+    await mitgeliefert();
     if (p === '/admin' && GET) return sende(res, 200, H.admin());
     if (p === '/admin/zentrale' && req.method === 'POST') {
       if (A.zuViel('ticket' + A.ip(req), 20, 900e3)) throw new Halt(429, 'Zu viele Versuche.');
@@ -160,7 +169,7 @@ async function handle(req, res) {
     const d = await S.hole(), api = p.startsWith('/api/');
     const b = /^\/bild\/([\w-]{22})$/.exec(p); if (b) return await bildAntwort(res, d, b[1], false);
     if (d.einstellungen.wartung) return api ? json(res, 503, { ok: false, error: 'Der Marketplace wird gerade gewartet.' }) : sende(res, 503, H.meldung('Gleich wieder da', 'Der Marketplace wird gerade gewartet.', false));
-    const live = d.addons.filter(a => a.status === 'live'), basis = 'https://' + (process.env.DOMAIN || process.env.VERCEL_PROJECT_PRODUCTION_URL || 'localhost');
+    const live = d.addons.filter(a => a.status === 'live'), basis = 'https://' + (process.env.DOMAIN || process.env.VERCEL_PROJECT_PRODUCTION_URL || 'marketplace.ayvo-home.eu');
     if (p === '/') return sende(res, 200, H.start(d), KURZ);
     if (p === '/api/v1/addons') return json(res, 200, { ok: true, kategorien: X.KATEGORIEN, rechte: X.RECHTE, addons: live.map(a => X.nachAussen(a, basis)) }, KURZ);
     const m = /^\/(addon|api\/v1\/addons)\/([a-z0-9-]{1,50})(\/download)?$/.exec(p), a = m && live.find(x => x.slug === m[2]);

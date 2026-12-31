@@ -1,0 +1,16 @@
+/* Ökostrom-Ampel: zeigt, wann in Deutschland viel Strom aus Wind und Sonne im Netz ist. Daten: SMARD, Bundesnetzagentur. */
+const H = 36e5, FARBE = { rot: ['Wenig Ökostrom', 'Warte mit Waschmaschine und Trockner lieber.'], gelb: ['Mittelviel Ökostrom', 'Geht. Später kann es besser sein.'], gruen: ['Viel Ökostrom', 'Jetzt ist eine gute Zeit für Waschmaschine, Spülmaschine und E-Auto.'] };
+let l = [], am = 0; const stufe = p => p >= 60 ? 'gruen' : p >= 35 ? 'gelb' : 'rot', SMARD = 'https://www.smard.de/app/chart_data/';
+/* 5097: Vorhersage für Wind und Sonne, 411: Vorhersage für den Verbrauch, beides in Megawattstunden je Stunde und nach Wochen sortiert */
+async function hol() {
+  const woche = (await holeJson(SMARD + '5097/DE/index_hour.json')).timestamps.filter(t => t <= Date.now()).at(-1), reihe = async f => new Map((await holeJson(`${SMARD}${f}/DE/${f}_DE_hour_${+woche}.json`)).series);
+  const [e, v] = await Promise.all([reihe(5097), reihe(411)]), ab = new Date().setHours(0, 0, 0, 0), neu = [...e].filter(([t, x]) => t >= ab && x != null && v.get(t) > 0).slice(0, 48).map(([t, x]) => { const p = x / v.get(t) * 100; return { t, anteil: p, f: stufe(p) }; });
+  if (!neu.some(x => x.t + H > Date.now())) throw new Error('Gerade kommen keine Daten. Versuch es später noch mal.'); l = neu; am = Date.now();
+}
+function beste() { const k = l.filter(x => x.t + H > Date.now()); let b = null; for (let i = 0; i + 2 <= k.length; i++) { const m = (k[i].anteil + k[i + 1].anteil) / 2; if (!b || m > b.m + .5) b = { m, von: k[i].t }; } return b; }
+const wannTag = t => heute(new Date(t)) === heute() ? '' : 'Morgen ';
+function zeig() {
+  if (!l.length) return male(fehl() + '<button class="pill" data-tu="neu">Noch mal versuchen</button>'); const j = l.filter(x => x.t <= Date.now()).at(-1) || l[0], f = j.f, [t, u] = FARBE[f], b = beste(), max = Math.max(100, ...l.map(x => x.anteil)), n = l.length;
+  male(`<div class="oben"><div class="ampel" role="img" aria-label="Ampel: ${t}">${['rot', 'gelb', 'gruen'].map(x => `<i class="${x}${x === f ? ' an' : ''}"></i>`).join('')}</div><div><p class="riesig">${zahl(j.anteil)} %</p><p class="gross">${t}</p><p class="ruhig">${u}</p></div>${b ? `<div class="best"><span class="ruhig">Beste zwei Stunden</span><b>${wannTag(b.von)}${uhrVon(b.von)} bis ${uhrVon(b.von + 2 * H)}</b><span class="ruhig">${zahl(b.m)} % im Schnitt</span></div>` : ''}</div>${fehl()}<svg class="kurve" viewBox="0 0 ${n * 10} 160" preserveAspectRatio="none" role="img" aria-label="Anteil je Stunde">${l.map((x, i) => { const h = Math.max(4, x.anteil / max * 156); return `<rect x="${i * 10 + 1}" y="${160 - h}" width="8" height="${h}" rx="2" class="${x.f}${x === j ? ' jetzt' : x.t < j.t ? ' alt' : ''}"/>`; }).join('')}</svg><div class="zeiten">${[0, .25, .5, .75].map(p => `<span>${uhrVon(l[Math.floor(n * p)].t)}</span>`).join('')}</div><p class="quelle">So viel vom Stromverbrauch in Deutschland decken Wind und Sonne laut Vorhersage. Quelle: Bundesnetzagentur, SMARD.de (CC BY 4.0), Stand ${uhrVon(am)} Uhr</p>`);
+}
+app({ zeig, los: hol, tu: { async neu() { await hol(); return false; } } }); regelmaessig(async () => { try { await hol(); fehler = ''; } catch (e) { fehler = e.message; } zeig(); }, 30);

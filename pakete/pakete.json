@@ -1,0 +1,822 @@
+[
+ {
+  "slug": "farbstudio",
+  "name": "Farbstudio",
+  "kurz": "Farbstimmungen für alle Farblampen auf einmal.",
+  "text": "Nordlicht, Abendrot oder Ozean: Tipp auf eine Stimmung und das Farbstudio verteilt vier passende Farben auf deine Lampen.\n\nDu suchst aus, welche Lampen mitmachen und wie hell es wird. Mit „Wie vorher“ ist alles wieder so wie am Anfang.\n\nBraucht mindestens eine Lampe, die Farben kann.",
+  "kategorie": "licht",
+  "farbe": "orange",
+  "symbol": "licht",
+  "rechte": [
+   "geraete_lesen",
+   "geraete_steuern"
+  ],
+  "empfohlen": true,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "farbstudio-1.0.0.zip",
+  "groesse": 6629,
+  "sha256": "d678545bf0e3acaa4527c12ee1379429ef0006a133581fcfb863b0d3e94c3a80",
+  "icon": {
+   "datei": "farbstudio.png",
+   "sha256": "5a41f9a70f4cc50ae8e337c2025059c6c6c8c7bd84ae1dee97f03b2ab4612bc8"
+  },
+  "bilder": [
+   {
+    "datei": "farbstudio-1.webp",
+    "sha256": "403a757f894ddd16a6ca1383e89352fee3bdf5de006f1a17eaea47c2b8527745"
+   }
+  ]
+ },
+ {
+  "slug": "kerzenlicht",
+  "name": "Kerzenlicht",
+  "kurz": "Lässt deine Lampen warm flackern wie Kerzen.",
+  "text": "Such bis zu acht dimmbare Lampen aus und zünd sie an. Sie werden warm und dunkel und flackern leicht, ruhig oder lebhaft, wie du magst.\n\nBeim Ausblasen ist dein Licht wieder wie vorher. Das Flackern läuft, solange das Add-on offen ist.",
+  "kategorie": "licht",
+  "farbe": "orange",
+  "symbol": "licht",
+  "rechte": [
+   "geraete_lesen",
+   "geraete_steuern"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "kerzenlicht-1.0.0.zip",
+  "groesse": 6820,
+  "sha256": "8f340bb4ab94c7de7d72bb081e96e8ea97e13fe710c260933f130b521f541f6b",
+  "icon": {
+   "datei": "kerzenlicht.png",
+   "sha256": "e9cf141c28254f50e8d36d9ad1a5b9b7571ae94b212f99b55193fed6f9884646"
+  },
+  "bilder": [
+   {
+    "datei": "kerzenlicht-1.webp",
+    "sha256": "9d8d0734e1b97af741b31a3d7e21a83bfbc0bd444f2cdb33388f8c4923356f88"
+   }
+  ]
+ },
+ {
+  "slug": "lichtuhr",
+  "name": "Lichtuhr",
+  "kurz": "Zeitschaltuhr für Lampen und Steckdosen.",
+  "text": "Gartenlicht jeden Tag von 17 bis 23 Uhr, Aquarium nur am Wochenende: Gerät antippen, Zeiten einstellen, fertig.\n\nDu kannst bis zu fünf Schaltzeiten anlegen und einzeln ausschalten. Sie laufen als Abläufe in Ayvo OS weiter, auch wenn das Add-on zu ist.",
+  "kategorie": "licht",
+  "farbe": "orange",
+  "symbol": "uhr",
+  "rechte": [
+   "geraete_lesen",
+   "geraete_steuern",
+   "automationen"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "lichtuhr-1.0.0.zip",
+  "groesse": 6647,
+  "sha256": "2ca7bf5f30955cb566e77fc9eda1dbc26277508137e9b3d1575a510101641452",
+  "icon": {
+   "datei": "lichtuhr.png",
+   "sha256": "a0f76e6dd405b5e3898db2ae4c76aae2f42e892555f33eb813fe3ef5e3f236a6"
+  },
+  "bilder": [
+   {
+    "datei": "lichtuhr-1.webp",
+    "sha256": "e5920df36293aaa02234bf3d8ba50014f1f15496b56f313c573dbc3d88cff950"
+   }
+  ]
+ },
+ {
+  "slug": "lueftungshelfer",
+  "name": "Lüftungshelfer",
+  "kurz": "Sagt dir, ob Lüften gerade gegen Feuchte hilft.",
+  "text": "Lüften bringt nur etwas, wenn die Luft draußen weniger Wasser enthält als drinnen. Genau das rechnet der Lüftungshelfer für jeden Raum aus und sagt dir, wie lange du das Fenster aufmachen sollst.\n\nEr nutzt deine Fühler für Temperatur und Feuchte. Hast du keine, stellst du die Werte von deinem Thermometer selbst ein.\n\nDas Wetter kommt vom Deutschen Wetterdienst und gilt für Deutschland. Dein Ort wird nur grob gerundet abgefragt.",
+  "kategorie": "klima",
+  "farbe": "blau",
+  "symbol": "klima",
+  "rechte": [
+   "geraete_lesen",
+   "internet"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "lueftungshelfer-1.0.0.zip",
+  "groesse": 6839,
+  "sha256": "9813b7b67f864fb2cc26cb0703e525a0e6a8ab8cf2f27f971516ae2b7a469284",
+  "icon": {
+   "datei": "lueftungshelfer.png",
+   "sha256": "f957fc943c184bed72106aa883b60d65ee92ed6736691e1509801ac5a6978870"
+  },
+  "bilder": [
+   {
+    "datei": "lueftungshelfer-1.webp",
+    "sha256": "97ca6ca20a4437e2db4933d2eabdefa1dd0ebf149fcd7d95768047de355eb751"
+   }
+  ]
+ },
+ {
+  "slug": "regen-gleich",
+  "name": "Regen gleich",
+  "kurz": "Regenradar: trocken bleiben in den nächsten zwei Stunden.",
+  "text": "Schaffst du es noch trocken zum Bus? Regen gleich zeigt in Schritten von fünf Minuten, wann es an deinem Ort anfängt oder aufhört zu regnen und wie stark es wird.\n\nDie Daten sind das Regenradar des Deutschen Wetterdienstes und gelten für Deutschland.",
+  "kategorie": "klima",
+  "farbe": "blau",
+  "symbol": "wolke",
+  "rechte": [
+   "internet"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "regen-gleich-1.0.0.zip",
+  "groesse": 6817,
+  "sha256": "4c6bcf218465962084a21fd1aab609847daf267c974a641d25d8f6a04d4f4c79",
+  "icon": {
+   "datei": "regen-gleich.png",
+   "sha256": "05b02b7012a3367e8e85b7ace2a413dc8c1e2a80df3dc83d7108c1ba458b1f72"
+  },
+  "bilder": [
+   {
+    "datei": "regen-gleich-1.webp",
+    "sha256": "099ac5c962f3fd3e91ff58ed591f6535368f74ed110d187cf36a0cb31c463652"
+   }
+  ]
+ },
+ {
+  "slug": "waeschewetter",
+  "name": "Wäschewetter",
+  "kurz": "Findet die besten Stunden zum Wäschetrocknen draußen.",
+  "text": "Regen, Wind, Wärme und Luftfeuchte: Das Wäschewetter rechnet für heute und morgen jede Stunde aus, wie gut deine Wäsche draußen trocknet, und nennt dir die beste Zeit.\n\nDie Vorhersage kommt vom Deutschen Wetterdienst und gilt für Deutschland.",
+  "kategorie": "klima",
+  "farbe": "tuerkis",
+  "symbol": "wolke",
+  "rechte": [
+   "internet"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "waeschewetter-1.0.0.zip",
+  "groesse": 6738,
+  "sha256": "5de4c5ceed788b7a519d482847bd435fb6b9685dfef756480efbbe9d110b0021",
+  "icon": {
+   "datei": "waeschewetter.png",
+   "sha256": "aebb30a837c7bac2b5613be9c883dd6a8622a82f393935421b33e834b8fc0d2d"
+  },
+  "bilder": [
+   {
+    "datei": "waeschewetter-1.webp",
+    "sha256": "0928faf97fd6647e89af5dd658fd434ebe143d990bf1428ee23f2075fa627b2f"
+   }
+  ]
+ },
+ {
+  "slug": "stromkosten",
+  "name": "Was kostet das",
+  "kurz": "Rechnet aus, was ein Gerät im Jahr an Strom kostet.",
+  "text": "Gaming-PC, Heizlüfter oder Kühlschrank: Gerät antippen, Stunden am Tag einstellen und du siehst die Kosten am Tag, im Monat und im Jahr.\n\nHast du Steckdosen, die messen, rechnet das Add-on mit den echten Watt. Sonst nimmst du typische Werte oder tippst die Zahl vom Gerät ab.",
+  "kategorie": "energie",
+  "farbe": "gruen",
+  "symbol": "energie",
+  "rechte": [
+   "geraete_lesen"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "stromkosten-1.0.0.zip",
+  "groesse": 6366,
+  "sha256": "34edcd52257ffa2ac419f9de3b216841653876561baa78928949e795b778c7c9",
+  "icon": {
+   "datei": "stromkosten.png",
+   "sha256": "ddf8921436f07b82828ad5b07dd8914481a4d53e2c612cdca816e4ff8155e670"
+  },
+  "bilder": [
+   {
+    "datei": "stromkosten-1.webp",
+    "sha256": "abf3d141d94d86580ac69e4c3b94cc1fcd042dc3924326622522fab111837996"
+   }
+  ]
+ },
+ {
+  "slug": "zaehlerstand",
+  "name": "Zählerstand",
+  "kurz": "Dein Buch für Strom, Gas und Wasser.",
+  "text": "Trag ab und zu den Zählerstand ein. Ab dem zweiten Eintrag siehst du, wie viel ihr am Tag verbraucht, ob es mehr oder weniger wird und was das hochgerechnet im Jahr kostet.\n\nStrom, Gas und Wasser haben jeweils ihr eigenes Buch und ihren eigenen Preis. Braucht keine Rechte, alles bleibt auf deinem Gerät.",
+  "kategorie": "energie",
+  "farbe": "gruen",
+  "symbol": "energie",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "zaehlerstand-1.0.0.zip",
+  "groesse": 6742,
+  "sha256": "e8226583c542ce5347356b396f4afe099f8636e328424fc788a604a0066f5041",
+  "icon": {
+   "datei": "zaehlerstand.png",
+   "sha256": "0436283212fc588c95313ead40c1448e57623b73569694a595cd2aaab30b5f33"
+  },
+  "bilder": [
+   {
+    "datei": "zaehlerstand-1.webp",
+    "sha256": "7b1c95b7f8adc98eb6316e538f87ab3dd5dbd343b2be05f1936efeaa1b29c0f8"
+   }
+  ]
+ },
+ {
+  "slug": "standby-jaeger",
+  "name": "Standby-Jäger",
+  "kurz": "Findet Geräte, die heimlich Strom ziehen.",
+  "text": "Viele Geräte brauchen auch dann Strom, wenn sie nichts tun. Der Standby-Jäger zeigt alles, was gerade weniger als 25 Watt zieht, und rechnet aus, was das im Jahr kostet.\n\nEin Tipp schaltet das Gerät aus. Router und Kühlschrank markierst du mit „Muss an“.\n\nBraucht Steckdosen, die ihren Verbrauch messen.",
+  "kategorie": "energie",
+  "farbe": "gruen",
+  "symbol": "energie",
+  "rechte": [
+   "geraete_lesen",
+   "geraete_steuern"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "standby-jaeger-1.0.0.zip",
+  "groesse": 6206,
+  "sha256": "3dd474dbe659125087b411c9f203ba6c6f3ddc1c572da49d7ae60013324b9521",
+  "icon": {
+   "datei": "standby-jaeger.png",
+   "sha256": "521c25603cb13f8a37b52d0d70a4bdc46209bc29d8e8e27ed476be08ba949777"
+  },
+  "bilder": [
+   {
+    "datei": "standby-jaeger-1.webp",
+    "sha256": "30b7b629a7b28c2f2ed1b22cebe67e12d0f2ee4d7ddd950e63e27fe8fdcff21f"
+   }
+  ]
+ },
+ {
+  "slug": "oekostrom-ampel",
+  "name": "Ökostrom-Ampel",
+  "kurz": "Zeigt, wann viel Strom aus Wind und Sonne im Netz ist.",
+  "text": "Grün heißt: Jetzt ist besonders viel Ökostrom im deutschen Netz, eine gute Zeit für Waschmaschine, Spülmaschine und E-Auto. Dazu siehst du den Tag als Kurve und die besten zwei Stunden.\n\nDie Vorhersage kommt von SMARD, dem Strommarkt-Dienst der Bundesnetzagentur.",
+  "kategorie": "energie",
+  "farbe": "gruen",
+  "symbol": "energie",
+  "rechte": [
+   "internet"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "oekostrom-ampel-1.0.0.zip",
+  "groesse": 6918,
+  "sha256": "70a50a112d3644cf3a5c09c0144c2bb30ae61535edcec0eb43556c108cfd684d",
+  "icon": {
+   "datei": "oekostrom-ampel.png",
+   "sha256": "5c09de311dd2196203590d310fbb36cc3be612322c0b1a136f36ab4b05aad1de"
+  },
+  "bilder": [
+   {
+    "datei": "oekostrom-ampel-1.webp",
+    "sha256": "d3b87b27b2b3473dcc58fdfa574b209926a0d1ed6111f6437febc8879432319c"
+   }
+  ]
+ },
+ {
+  "slug": "rausgeh-check",
+  "name": "Rausgeh-Check",
+  "kurz": "Fenster zu, Licht aus, Schlüssel dabei? Dann los.",
+  "text": "Ein Blick vor dem Losgehen: Der Rausgeh-Check zeigt offene Fenster, brennendes Licht und laufende Steckdosen. Licht und Steckdosen machst du gleich dort aus.\n\nDazu gibt es deine eigene Liste, zum Beispiel Schlüssel, Handy, Herd aus. Sie fängt jeden Tag neu an.\n\nTürschlösser können Add-ons nicht sehen, die prüfst du selbst.",
+  "kategorie": "sicherheit",
+  "farbe": "lila",
+  "symbol": "schild",
+  "rechte": [
+   "geraete_lesen",
+   "geraete_steuern"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "rausgeh-check-1.0.0.zip",
+  "groesse": 6922,
+  "sha256": "594ab20f69b310b60a35f1e76d1b3fd093adb42520977e5a7ef4bb0ee8b8727f",
+  "icon": {
+   "datei": "rausgeh-check.png",
+   "sha256": "dd854ee4fa886aa49116026e11c95986b9376a06e7f700c4ce66ae0dd95b4b1e"
+  },
+  "bilder": [
+   {
+    "datei": "rausgeh-check-1.webp",
+    "sha256": "4d805d33fc586fe166dce2f5af0ee35de99dcc7fc9ae0647b252619d8d4e692e"
+   }
+  ]
+ },
+ {
+  "slug": "unwetterwarnung",
+  "name": "Unwetterwarnung",
+  "kurz": "Amtliche Warnungen vor Sturm, Glätte und Gewitter.",
+  "text": "Alle Warnungen des Deutschen Wetterdienstes für deinen Ort, mit Stufe, Zeitraum und dem Rat, was du tun sollst.\n\nDas Add-on prüft alle fünf Minuten, solange es offen ist. Es ersetzt keine Warn-App: Für unterwegs nimm zusätzlich NINA oder WarnWetter.",
+  "kategorie": "sicherheit",
+  "farbe": "lila",
+  "symbol": "wolke",
+  "rechte": [
+   "internet"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "unwetterwarnung-1.0.0.zip",
+  "groesse": 6554,
+  "sha256": "5e992b9f196d8454c3b6f63990d953fde5d589340fc5b7eda04d01a48ac5d6eb",
+  "icon": {
+   "datei": "unwetterwarnung.png",
+   "sha256": "3fb92c9d33a65feea17d4e251fc8c76f8c0ce67638564b158a345796513a2b58"
+  },
+  "bilder": [
+   {
+    "datei": "unwetterwarnung-1.webp",
+    "sha256": "e3fe771c30b13c0cd6f7ef5d1972c8a1f1c6845eca0b6f0d7ad5c4e067329f04"
+   }
+  ]
+ },
+ {
+  "slug": "notfallkarte",
+  "name": "Notfallkarte",
+  "kurz": "Alle Notrufnummern und eure Angaben groß im Blick.",
+  "text": "Im Notfall sucht niemand gern. Die Notfallkarte zeigt 112 und 110 riesengroß, dazu den Giftnotruf für dein Bundesland, den ärztlichen Bereitschaftsdienst, die Telefonseelsorge und die Kartensperre.\n\nDaneben stehen eure Adresse, wen man anrufen soll und wichtige Allergien. Gut für Babysitter und Besuch.\n\nDie Angaben bleiben auf dem Gerät. Telefonieren musst du mit dem Handy.",
+  "kategorie": "sicherheit",
+  "farbe": "rosa",
+  "symbol": "schild",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "notfallkarte-1.0.0.zip",
+  "groesse": 6521,
+  "sha256": "c8cfc7bdf51e99c54a2a85beaea3cc551f4215c7ad42535891e4be1858e77372",
+  "icon": {
+   "datei": "notfallkarte.png",
+   "sha256": "79d3e64686d55741442620f36e4952d87d576162662c550779dd8979271d38cc"
+  },
+  "bilder": [
+   {
+    "datei": "notfallkarte-1.webp",
+    "sha256": "888ca924c7685a0267f2e7114c753a4fe54d25473cd8e8796f50693a5f334d78"
+   }
+  ]
+ },
+ {
+  "slug": "passwort-wuerfel",
+  "name": "Passwort-Würfel",
+  "kurz": "Würfelt starke Passwörter, auch welche zum Merken.",
+  "text": "Drei Arten: Fantasiewörter zum Merken, lange Zeichenfolgen für den Passwort-Manager und PINs. Du siehst sofort, wie stark das Ergebnis ist.\n\nDer Zufall kommt vom Gerät selbst. Nichts wird gespeichert oder gesendet, und beim Schließen ist das Passwort weg.",
+  "kategorie": "sicherheit",
+  "farbe": "lila",
+  "symbol": "schild",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "passwort-wuerfel-1.0.0.zip",
+  "groesse": 6407,
+  "sha256": "7cac5fa90965e2a98dc6f91d6419aa328b63fd6197ff0a44c43d83600e400ba6",
+  "icon": {
+   "datei": "passwort-wuerfel.png",
+   "sha256": "65dfbc9d6e656d214eadc87bba0279daa0f83d5b7d5f88cf65f1fd0510438ba0"
+  },
+  "bilder": [
+   {
+    "datei": "passwort-wuerfel-1.webp",
+    "sha256": "b9d0e1a4c0784381590d6d7d26c2daff0cbe936454f4c6f1d716ce9ff8a9c800"
+   }
+  ]
+ },
+ {
+  "slug": "klavier",
+  "name": "Klavier",
+  "kurz": "Zwei Oktaven zum Spielen, mit Aufnahme.",
+  "text": "Spiel mit mehreren Fingern gleichzeitig oder wisch über die Tasten. Es gibt vier Klänge: Klavier, Orgel, Glocke und Synth.\n\nDeine letzte Aufnahme bleibt gespeichert und lässt sich wieder abspielen. Alle Töne entstehen auf dem Gerät, ganz ohne Internet.",
+  "kategorie": "medien",
+  "farbe": "rosa",
+  "symbol": "musik",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "klavier-1.0.0.zip",
+  "groesse": 7367,
+  "sha256": "82872a2f02c5af47e5ea3981fa6687ec5171f9e62642d188f3e9a4081880c760",
+  "icon": {
+   "datei": "klavier.png",
+   "sha256": "4b1d8a38e84b2e7116ba4be08497ddfb91ea38c2905c0c8bc31f6ee887e65b12"
+  },
+  "bilder": [
+   {
+    "datei": "klavier-1.webp",
+    "sha256": "7565d1f782bc0883db649929f8b1b43910674a97e28dede84d1ca9fd90e3df56"
+   }
+  ]
+ },
+ {
+  "slug": "beatmaker",
+  "name": "Beatmaker",
+  "kurz": "Bau dir eigene Beats aus sechs Instrumenten.",
+  "text": "Kick, Snare, Hi-Hat, Clap, Tom und Glocke auf 16 Schritten. Tipp die Felder an, während der Beat läuft, und hör sofort, wie es klingt.\n\nZum Start gibt es Vorlagen für House, Hip-Hop, Rock und Trap. Vier eigene Beats bleiben gespeichert.",
+  "kategorie": "medien",
+  "farbe": "rosa",
+  "symbol": "musik",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "beatmaker-1.0.0.zip",
+  "groesse": 7118,
+  "sha256": "d327542f352abd06bbae658422329c903652b0215012cd2d51d9af95bc323b41",
+  "icon": {
+   "datei": "beatmaker.png",
+   "sha256": "b419cbebc1a690b7250a2edf57f44f2d5d856450336baf1290fdf710fd61fdf5"
+  },
+  "bilder": [
+   {
+    "datei": "beatmaker-1.webp",
+    "sha256": "60dfed49d8211750fd53515de3dc71256f5160be2b704dc44e9ba33996bb82ef"
+   }
+  ]
+ },
+ {
+  "slug": "takt-und-ton",
+  "name": "Takt und Ton",
+  "kurz": "Metronom und Stimmtöne für dein Instrument.",
+  "text": "Das Metronom läuft von 30 bis 240 Schlägen, betont die Eins und übernimmt das Tempo, wenn du mittippst.\n\nZum Stimmen spielt dir das Add-on jede Saite vor: Gitarre, Ukulele, Geige und Bass. Es hört nicht zu, du stimmst nach Gehör.",
+  "kategorie": "medien",
+  "farbe": "rosa",
+  "symbol": "musik",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "takt-und-ton-1.0.0.zip",
+  "groesse": 7182,
+  "sha256": "c247137886becf8546827498447f333f5046df18a4fcb78bd23c3c269af1ffd2",
+  "icon": {
+   "datei": "takt-und-ton.png",
+   "sha256": "d24ab388e84836e45e2d26dbf9d9291c5ae2fb2bd740c16600fc7a12a305a154"
+  },
+  "bilder": [
+   {
+    "datei": "takt-und-ton-1.webp",
+    "sha256": "bac6f37fd10be1bb1f7cc3b365cd5acfe16dcf6c3d83e9e8291cd296ccb429cb"
+   }
+  ]
+ },
+ {
+  "slug": "stil-studio",
+  "name": "Stil-Studio",
+  "kurz": "Acht fertige Looks für dein Ayvo, mit einem Tipp.",
+  "text": "Sternennacht, Morgenkaffee, Bahnhof oder Retro: Jeder Look stellt Himmel, Uhr und Hell oder Dunkel passend ein.\n\nDu kannst auch selbst mischen. In den Einstellungen unter Aussehen änderst du alles jederzeit wieder.",
+  "kategorie": "design",
+  "farbe": "tuerkis",
+  "symbol": "design",
+  "rechte": [
+   "anzeige"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "stil-studio-1.0.0.zip",
+  "groesse": 6613,
+  "sha256": "66a4fab4dcbf5a51c849713d736015d7ad5ac501c055bf145657c6cdbb9fe00c",
+  "icon": {
+   "datei": "stil-studio.png",
+   "sha256": "1f6cc8c2b714a93c08183e72aacc100e94282a067927e9fc93317a6c15e6a557"
+  },
+  "bilder": [
+   {
+    "datei": "stil-studio-1.webp",
+    "sha256": "6d7c8d84063fbd71f4ceba87e0429ac87d77b07aee4670089de7730ab328c3aa"
+   }
+  ]
+ },
+ {
+  "slug": "lavalampe",
+  "name": "Lavalampe",
+  "kurz": "Ruhige Farbblasen zum Anschauen und Antippen.",
+  "text": "Weiche Blasen steigen auf, verschmelzen und sinken wieder. Tipp hinein und sie weichen deinem Finger aus.\n\nFünf Farben und drei Tempos. Läuft komplett auf dem Gerät und braucht keine Rechte.",
+  "kategorie": "design",
+  "farbe": "orange",
+  "symbol": "design",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "lavalampe-1.0.0.zip",
+  "groesse": 6824,
+  "sha256": "4a8afd9450ccc975b952d88e43e0042eaebecab5039b279d3b5e93437c6221fa",
+  "icon": {
+   "datei": "lavalampe.png",
+   "sha256": "611ac83133f670b9ad979fb1bdb9d382fe4790847a650eaf14651037a7f52a99"
+  },
+  "bilder": [
+   {
+    "datei": "lavalampe-1.webp",
+    "sha256": "b651ce802c8eba214659b3c6121362731c0804916c31df8dc08b318ece94f9ee"
+   }
+  ]
+ },
+ {
+  "slug": "zeichenbrett",
+  "name": "Zeichenbrett",
+  "kurz": "Malen mit dem Finger, auch zu zweit.",
+  "text": "Neun Farben, vier Stiftdicken und ein Radierer. Mehrere Finger malen gleichzeitig, also können zwei Kinder zusammen an einem Bild sitzen.\n\nDein Bild bleibt gespeichert, bis du ein neues Blatt nimmst. Es verlässt das Gerät nicht.",
+  "kategorie": "design",
+  "farbe": "blau",
+  "symbol": "design",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "zeichenbrett-1.0.0.zip",
+  "groesse": 7046,
+  "sha256": "7d52eddc0f7ab89c41c0cc60dd4f276dc004a89b5cc4114f81e478fee0f0b978",
+  "icon": {
+   "datei": "zeichenbrett.png",
+   "sha256": "24960b1cb16858cef35919d5511eae5baa3198f187cc9e8e12a8b82ba979a0b1"
+  },
+  "bilder": [
+   {
+    "datei": "zeichenbrett-1.webp",
+    "sha256": "e5dfb4416f3d3ee250d3c7c2a589d78915f37970595fecfa39b36f0ea9fc313f"
+   }
+  ]
+ },
+ {
+  "slug": "wuerfel-und-punkte",
+  "name": "Würfel und Punkte",
+  "kurz": "Würfel und Punktezähler für euren Spieleabend.",
+  "text": "Würfel weg? Kein Problem. Mit diesem Add-on würfelst du direkt auf deinem Ayvo-Gerät, mit bis zu sechs Würfeln auf einmal.\n\nDer Punktezähler merkt sich den Stand für bis zu acht Leute und zeigt, wer vorne liegt.\n\nBraucht keine Rechte und sieht nichts von deinem Zuhause.",
+  "kategorie": "alltag",
+  "farbe": "rosa",
+  "symbol": "puzzle",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "wuerfel-und-punkte-1.0.0.zip",
+  "groesse": 3437,
+  "sha256": "fc4730ef2ee3eaf50a945532d231dd85176e994191bcc48df10eb05264341d72",
+  "icon": {
+   "datei": "wuerfel-und-punkte.png",
+   "sha256": "944361aade9d79443994d74b147d1fa14411abf60ae7e17a5dc9fe0ac3709342"
+  },
+  "bilder": [
+   {
+    "datei": "wuerfel-und-punkte-1.webp",
+    "sha256": "bc70b6d68180f4cc8684c13f0257c8d8858b7081485fb5295a7113b1a0c95c3d"
+   }
+  ]
+ },
+ {
+  "slug": "trink-erinnerer",
+  "name": "Trink-Erinnerer",
+  "kurz": "Zählt deine Gläser und erinnert dich ans Trinken.",
+  "text": "Ein Tipp pro Glas, und du siehst, wie viel noch fehlt. Auf Wunsch meldet sich Ayvo jede Stunde oder seltener, als Hinweis oder mit Ansage.\n\nDie Erinnerung läuft auch, wenn das Add-on zu ist. Jeden Tag fängt der Zähler neu an.",
+  "kategorie": "alltag",
+  "farbe": "blau",
+  "symbol": "uhr",
+  "rechte": [
+   "mitteilungen"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "trink-erinnerer-1.0.0.zip",
+  "groesse": 3492,
+  "sha256": "6a9f19ef3add1510a01f227ece2b3bef53ae128efa481cb338748b356626d5bc",
+  "icon": {
+   "datei": "trink-erinnerer.png",
+   "sha256": "af5847112e51878305714dea1d329494816efcc38f6c4026ac981b9eb9d8add6"
+  },
+  "bilder": [
+   {
+    "datei": "trink-erinnerer-1.webp",
+    "sha256": "3d85f5eb3780319a087ef7655794ce89438d07564f13f1f290374180c4511890"
+   }
+  ]
+ },
+ {
+  "slug": "muellkalender",
+  "name": "Müllkalender",
+  "kurz": "Welche Tonne ist morgen dran?",
+  "text": "Stell für Restmüll, Bio, Papier, Gelbe Tonne und Glas ein, wann sie das nächste Mal geholt werden und wie oft. Der Müllkalender zeigt immer, was als Nächstes kommt.\n\nAuf Wunsch erinnert dich Ayvo am Abend vorher, auch mit Ansage. Tonnen, die nicht jede Woche kommen, nennt die Erinnerung zum Nachschauen. An Feiertagen verschiebt sich die Abfuhr oft, das stellst du von Hand um.",
+  "kategorie": "alltag",
+  "farbe": "gruen",
+  "symbol": "kalender",
+  "rechte": [
+   "mitteilungen"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "muellkalender-1.0.0.zip",
+  "groesse": 7080,
+  "sha256": "6805c302c3d46d3e095620609e3b4adbeb9339328565bcfd63e2d7abdae7b55f",
+  "icon": {
+   "datei": "muellkalender.png",
+   "sha256": "8cbbe86bc8bdc7620d11d77f9a08dde3894a28c76562a0324c60ac746cbe7866"
+  },
+  "bilder": [
+   {
+    "datei": "muellkalender-1.webp",
+    "sha256": "9328e8bdbdeb279ff0c973633c8bc67a5067305f765a811b2854381d845ccd03"
+   }
+  ]
+ },
+ {
+  "slug": "tage-zaehler",
+  "name": "Tage-Zähler",
+  "kurz": "Noch wie oft schlafen bis zum Urlaub?",
+  "text": "Urlaub, Geburtstag, Weihnachten: Trag bis zu zwölf Termine ein und sieh auf einen Blick, wie viele Tage es noch sind. Geburtstage kommen von selbst jedes Jahr wieder.\n\nBraucht keine Rechte.",
+  "kategorie": "alltag",
+  "farbe": "rosa",
+  "symbol": "kalender",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "tage-zaehler-1.0.0.zip",
+  "groesse": 6536,
+  "sha256": "3080d7538f0ca2b7796d2e968989b0c52c8419f5d5b12a8158235d03c7d0f5cf",
+  "icon": {
+   "datei": "tage-zaehler.png",
+   "sha256": "8b611d34f09fe82e28e74e4bea91cc54b87ec6e2d537f6351b38f74c7c2f1597"
+  },
+  "bilder": [
+   {
+    "datei": "tage-zaehler-1.webp",
+    "sha256": "003b06c1dfd98d8fff3e6380749e21e54ca88c6994d87b26866c590b2e21324d"
+   }
+  ]
+ },
+ {
+  "slug": "atempause",
+  "name": "Atempause",
+  "kurz": "Geführte Atemübungen für zwischendurch.",
+  "text": "Ein Kreis wird größer und kleiner, und du atmest einfach mit. Drei Übungen: ruhig werden, klarer Kopf und einschlafen, jeweils für eine, drei oder fünf Minuten.\n\nDas ist Entspannung und keine medizinische Behandlung.",
+  "kategorie": "alltag",
+  "farbe": "tuerkis",
+  "symbol": "uhr",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "atempause-1.0.0.zip",
+  "groesse": 6605,
+  "sha256": "4a7615b51940e12f6b57e936ccd69560602f7beaea94091adcaa7790080a0a06",
+  "icon": {
+   "datei": "atempause.png",
+   "sha256": "5f820be50f17798ad5966af7477e35739704f15549feb1b729134e25a86d4057"
+  },
+  "bilder": [
+   {
+    "datei": "atempause-1.webp",
+    "sha256": "be1cc392ad45ead93bcdcaf3a975da78b7c66e189ef3e4339189fd75a4cc53e5"
+   }
+  ]
+ },
+ {
+  "slug": "vier-gewinnt",
+  "name": "Vier gewinnt",
+  "kurz": "Der Klassiker, zu zweit oder gegen Ayvo.",
+  "text": "Wer zuerst vier in einer Reihe hat, gewinnt. Spielt zu zweit an einem Gerät oder tritt gegen Ayvo an, leicht oder schwer. Schwer denkt fünf Züge voraus.\n\nEin angefangenes Spiel bleibt gespeichert.",
+  "kategorie": "alltag",
+  "farbe": "blau",
+  "symbol": "puzzle",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "vier-gewinnt-1.0.0.zip",
+  "groesse": 7063,
+  "sha256": "53f37c8cd2fd372d2ca954ef57894b64a87b2729f94f1150f97e972d66d49e37",
+  "icon": {
+   "datei": "vier-gewinnt.png",
+   "sha256": "94f19c6c611ba4e281c836941c9201f979228d22cd964b1b08938ab54c3f4b1e"
+  },
+  "bilder": [
+   {
+    "datei": "vier-gewinnt-1.webp",
+    "sha256": "285abe50bc169d6e571c6f66171d8722bbb89632344ab15a77f185feef85bfb8"
+   }
+  ]
+ },
+ {
+  "slug": "gluecksrad",
+  "name": "Glücksrad",
+  "kurz": "Dreht aus, wer abräumt oder was es zu essen gibt.",
+  "text": "Drei Räder für Namen, Essen und Ja oder Nein, mit bis zu 16 eigenen Einträgen. Jedes Feld ist gleich wahrscheinlich, da kann keiner schummeln.\n\nBraucht keine Rechte.",
+  "kategorie": "alltag",
+  "farbe": "orange",
+  "symbol": "puzzle",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "gluecksrad-1.0.0.zip",
+  "groesse": 6915,
+  "sha256": "d9295664ba84fd6246010afde482691c879b06124b7712d1affd19bcb36e3d18",
+  "icon": {
+   "datei": "gluecksrad.png",
+   "sha256": "2965a72e8c4ded48bc7b668992d19a1b4f8e63f2c9d558880c8034bec48b6e2c"
+  },
+  "bilder": [
+   {
+    "datei": "gluecksrad-1.webp",
+    "sha256": "c593ec98429e1133cd87b14b236b3c6b953459752f9c50a59df8e7b41b1dcf8d"
+   }
+  ]
+ },
+ {
+  "slug": "wohnungs-uebersicht",
+  "name": "Wohnungs-Übersicht",
+  "kurz": "Was ist wo an oder offen? Ein Blick genügt.",
+  "text": "Alle Räume untereinander: Was ist an, welches Fenster steht offen, wie warm ist es und wie viel Strom fließt gerade.\n\nDas Licht machst du pro Raum oder überall mit einem Tipp aus. Steckdosen bleiben an, daran hängt oft der Kühlschrank.",
+  "kategorie": "werkzeug",
+  "farbe": "grau",
+  "symbol": "werkzeug",
+  "rechte": [
+   "geraete_lesen",
+   "geraete_steuern"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "wohnungs-uebersicht-1.0.0.zip",
+  "groesse": 3364,
+  "sha256": "e6f5c5e6e7b01c80c0189ec78b7a800df52211b585b222cde4758e81aecfda7f",
+  "icon": {
+   "datei": "wohnungs-uebersicht.png",
+   "sha256": "c7f5fafa87ef43c4440889fa239276a04f448f7f3302289cad922719d4b0f9c0"
+  },
+  "bilder": [
+   {
+    "datei": "wohnungs-uebersicht-1.webp",
+    "sha256": "9a692a170287aa57675192adf11a79b47c655d078d57b04815724c587f63b90b"
+   }
+  ]
+ },
+ {
+  "slug": "wlan-zettel",
+  "name": "WLAN-Zettel",
+  "kurz": "QR-Code, mit dem Gäste sofort im WLAN sind.",
+  "text": "Name und Passwort einmal eintragen, dann scannen Gäste den Code mit der Handykamera und sind drin. Kein Abtippen, kein Buchstabieren.\n\nDer Code entsteht auf deinem Gerät, nichts geht ins Internet. Nimm am besten das Gastnetz deines Routers, denn wer den Code sieht, kommt ins Netz.",
+  "kategorie": "werkzeug",
+  "farbe": "grau",
+  "symbol": "werkzeug",
+  "rechte": [],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "wlan-zettel-1.0.0.zip",
+  "groesse": 18276,
+  "sha256": "6df7e0cfdff8cfcd951cb66015348e659a064b56f114ef014a880d4f3d69f33d",
+  "icon": {
+   "datei": "wlan-zettel.png",
+   "sha256": "65e53c7423d72c1c36af61987f4c5d0816173cb01233e02929f70496c4a29271"
+  },
+  "bilder": [
+   {
+    "datei": "wlan-zettel-1.webp",
+    "sha256": "c620a6d1c07560e64e524bf4f1b67596cfba74470eb827b72e1f5ee69f3d1496"
+   }
+  ]
+ },
+ {
+  "slug": "wartungsbuch",
+  "name": "Wartungsbuch",
+  "kurz": "Rauchmelder, Filter, Entkalken: nichts mehr vergessen.",
+  "text": "Was muss im Haushalt regelmäßig gemacht werden? Such aus den Vorschlägen aus oder trag Eigenes ein, von jeder Woche bis jedes Jahr. Der Ring zeigt, wie viel Zeit noch ist, und Fälliges steht oben.\n\nAuf Wunsch erinnert dich Ayvo samstags um 10 Uhr daran, ins Buch zu schauen.",
+  "kategorie": "werkzeug",
+  "farbe": "grau",
+  "symbol": "werkzeug",
+  "rechte": [
+   "mitteilungen"
+  ],
+  "empfohlen": false,
+  "version": "1.0.0",
+  "neu": "Erste Version.",
+  "datei": "wartungsbuch-1.0.0.zip",
+  "groesse": 6838,
+  "sha256": "676c0e3326337b2cc39aa24eb1c990aa4d7bf1bef87a794140389248836dcb27",
+  "icon": {
+   "datei": "wartungsbuch.png",
+   "sha256": "96da059b39e1cb3b6fa0f27b4d531eb8d9e41ad450c2d5cd50b00b022f994fd7"
+  },
+  "bilder": [
+   {
+    "datei": "wartungsbuch-1.webp",
+    "sha256": "de576869483e09aa6a87923bdb00909008c24c1ee1b6a91cf66488d2a2db2162"
+   }
+  ]
+ }
+]

@@ -1,5 +1,5 @@
 'use strict';
-/* Felder eines Add-ons, erlaubte Werte und die sechs Beispiele zum Start */
+/* Felder eines Add-ons und erlaubte Werte */
 const crypto = require('crypto');
 const KATEGORIEN = { licht: 'Licht', klima: 'Klima', energie: 'Energie', sicherheit: 'Sicherheit', medien: 'Medien', design: 'Designs', alltag: 'Alltag', werkzeug: 'Werkzeuge' };
 const RECHTE = { geraete_lesen: 'Geräte und Räume sehen', geraete_steuern: 'Geräte steuern', automationen: 'Automationen anlegen und ändern', internet: 'Ins Internet gehen', mitteilungen: 'Mitteilungen anzeigen', mikrofon: 'Mikrofon benutzen', kamera: 'Kamerabilder sehen', anzeige: 'Aussehen der Oberfläche ändern' };
@@ -38,14 +38,4 @@ function nachAussen(a, basis = '') {
     version: v ? { version: v.version, neu: v.neu, groesse: v.groesse, sha256: v.sha256, unterschrift: v.unterschrift, am: v.am, download: `${basis}/api/v1/addons/${a.slug}/download` } : null };
 }
 
-const BEISPIELE = [
-  ['Lichtwecker', 'Weckt dich mit langsam heller werdendem Licht.', 'licht', 'orange', 'licht', ['geraete_lesen', 'geraete_steuern', 'automationen'], true],
-  ['Stromblick', 'Zeigt, was gerade wie viel Strom braucht.', 'energie', 'gruen', 'energie', ['geraete_lesen']],
-  ['Klimaplan', 'Heizt nur die Räume, in denen jemand ist.', 'klima', 'blau', 'klima', ['geraete_lesen', 'geraete_steuern', 'automationen']],
-  ['Urlaubsmodus', 'Schaltet Lichter so, als wäre jemand zu Hause.', 'sicherheit', 'lila', 'schild', ['geraete_lesen', 'geraete_steuern', 'automationen']],
-  ['Nachtblau', 'Ein ruhiges, dunkles Design für die Oberfläche.', 'design', 'tuerkis', 'design', ['anzeige']],
-  ['Müllkalender', 'Erinnert abends, welche Tonne raus muss.', 'alltag', 'rosa', 'kalender', ['mitteilungen']],
-];
-const beispiele = () => BEISPIELE.map(([name, kurz, kategorie, farbe, symbol, rechte, empfohlen], i) => ({ id: 'beispiel' + (i + 1), slug: slug(name, []), ...leer(), name, kurz, kategorie, farbe, symbol, rechte, empfohlen: !!empfohlen, beispiel: true, status: 'live',
-  text: kurz + '\n\nDas ist ein Beispiel, damit du siehst, wie ein Add-on im Marketplace aussieht. Es gibt dazu noch kein Paket.', erstellt: '2026-12-26T09:00:00.000Z', geaendert: '2026-12-26T09:00:00.000Z' }));
-module.exports = { KATEGORIEN, RECHTE, FARBEN, SYMBOLE, STATUS, VERSION, Halt, felder, zeile, absatz, neu, hoeher, nachAussen, beispiele };
+module.exports = { KATEGORIEN, RECHTE, FARBEN, SYMBOLE, STATUS, VERSION, Halt, felder, zeile, absatz, neu, hoeher, nachAussen };
